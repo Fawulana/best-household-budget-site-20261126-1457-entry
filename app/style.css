@@ -1,0 +1,167 @@
+/* style.css — HearthLedger's look: warm paper, deep green, amber accents.
+   One job: layout and type for every page, desktop and phone alike. */
+
+:root {
+  --paper: #faf6ee;
+  --card: #ffffff;
+  --ink: #22301f;
+  --muted: #5d6b58;
+  --green: #2e6b3e;
+  --green-dark: #1e4a2a;
+  --amber: #d98e2b;
+  --red: #b3402e;
+  --line: #ddd3bf;
+  --soft: #eef3e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+#site-header {
+  background: var(--green-dark);
+  color: #fdfbf5;
+  padding: 22px 20px 14px;
+  text-align: center;
+}
+
+#brand {
+  color: #fdfbf5;
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+#tagline { margin: 4px 0 14px; color: #cfe0c8; font-style: italic; }
+
+#main-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+#main-nav a {
+  color: #fdfbf5;
+  text-decoration: none;
+  padding: 7px 14px;
+  border: 1px solid #4d7a58;
+  border-radius: 999px;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 0.85rem;
+}
+
+#main-nav a.active, #main-nav a:hover { background: var(--amber); border-color: var(--amber); color: #2a1c05; }
+
+#app { max-width: 960px; margin: 0 auto; padding: 20px 16px 40px; }
+
+.hero h1 { font-size: 1.7rem; margin: 8px 0; color: var(--green-dark); }
+.hero p { max-width: 70ch; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 18px 0; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.card h3 { margin: 0 0 6px; font-family: Verdana, Geneva, sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card-big { font-size: 1.45rem; font-weight: bold; margin: 0 0 4px; color: var(--green-dark); }
+.card p { margin: 0; font-size: 0.92rem; }
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 16px 0;
+}
+
+.panel h2 { margin-top: 0; color: var(--green-dark); font-size: 1.25rem; }
+.note { color: var(--muted); font-size: 0.92rem; }
+.total-line { font-size: 1.05rem; background: var(--soft); padding: 10px 12px; border-radius: 8px; }
+
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--green-dark); }
+
+.field { display: block; margin: 10px 0; max-width: 520px; }
+.field span { display: block; font-family: Verdana, Geneva, sans-serif; font-size: 0.85rem; margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fffdf8;
+}
+.field.grow { flex: 1; }
+
+.plan-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+
+.pill { font-family: Verdana, Geneva, sans-serif; font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+.pill-ok { background: var(--soft); color: var(--green-dark); }
+.pill-warn { background: #fbeecd; color: #7a5410; }
+.pill-over { background: #f9ded8; color: var(--red); }
+
+table.ledger { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.ledger th, table.ledger td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+table.ledger th { font-family: Verdana, Geneva, sans-serif; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+td.num, th.num { text-align: right; }
+
+.chart { width: 100%; height: auto; }
+.chart-label { font-size: 11px; fill: var(--ink); font-family: Verdana, Geneva, sans-serif; }
+.chart-value { font-size: 11px; fill: var(--muted); font-family: Verdana, Geneva, sans-serif; }
+.bar-planned { fill: #e3dcc8; }
+.bar-spent { fill: var(--green); }
+.bar-over { fill: var(--red); }
+.growth-line { fill: none; stroke: var(--amber); stroke-width: 3; }
+
+.donut-wrap { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.donut-chart { width: 180px; height: 180px; transform: rotate(-90deg); }
+.donut { fill: none; stroke-width: 26; }
+.donut-track { fill: none; stroke: #eee5cf; stroke-width: 26; }
+.slice-need { stroke: var(--green); }
+.slice-want { stroke: var(--amber); }
+.slice-save { stroke: #5b83b4; }
+.donut-center { font-size: 12px; fill: var(--muted); text-anchor: middle; transform: rotate(90deg); transform-origin: 90px 90px; }
+.donut-center-strong { font-size: 17px; font-weight: bold; fill: var(--ink); text-anchor: middle; transform: rotate(90deg); transform-origin: 90px 90px; }
+.donut-legend { list-style: none; padding: 0; margin: 0; }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; }
+.swatch.slice-need { background: var(--green); }
+.swatch.slice-want { background: var(--amber); }
+.swatch.slice-save { background: #5b83b4; }
+
+.goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.goal { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.goal h3 { margin-top: 0; color: var(--green-dark); }
+.goal-bar { background: #eee5cf; border-radius: 999px; height: 14px; overflow: hidden; }
+.goal-bar span { display: block; height: 100%; background: var(--green); }
+
+ul.plain { padding-left: 20px; }
+
+#site-footer { border-top: 1px solid var(--line); padding: 18px 20px 30px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+#site-footer a { color: var(--green-dark); }
+
+@media (max-width: 640px) {
+  #brand { font-size: 1.55rem; }
+  .hero h1 { font-size: 1.35rem; }
+  .chart-label { font-size: 13px; }
+  table.ledger { font-size: 0.85rem; }
+  .donut-wrap { justify-content: center; }
+}
